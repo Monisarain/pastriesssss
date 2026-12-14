@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order chocolate pastry and cappuccino coffee from Choco Cafe.">
+  <title>Choco Cafe | Order Online</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span>☕</span> Choco Cafe</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#cart">Cart <span class="cart-count" id="cartCount">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE MOMENT OF HAPPINESS</p>
+        <h1>Sweet treats.<br><em>Beautiful sips.</em></h1>
+        <p class="hero-text">Freshly served chocolate pastry and creamy cappuccino, made to make your day sweeter.</p>
+        <a class="primary-link" href="#menu">Explore our menu <span>→</span></a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Chocolate dessert and coffee"></div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">MADE WITH LOVE</p>
+        <h2>Our Menu</h2>
+        <p>Two favourites. One lovely little cafe.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900" alt="Chocolate pastry">
+          <div class="product-info">
+            <span class="tag">BAKERY FAVOURITE</span>
+            <h3>Chocolate Pastry</h3>
+            <p>Soft, rich chocolate layers finished with smooth chocolate cream.</p>
+            <div class="product-bottom">
+              <strong>Rs. 350</strong>
+              <button class="add-button" type="button" onclick="addToCart('Chocolate Pastry', 350)">Add to cart +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=900" alt="Cappuccino coffee">
+          <div class="product-info">
+            <span class="tag">COFFEE FAVOURITE</span>
+            <h3>Cappuccino Coffee</h3>
+            <p>Fresh coffee topped with silky steamed milk and creamy foam.</p>
+            <div class="product-bottom">
+              <strong>Rs. 300</strong>
+              <button class="add-button" type="button" onclick="addToCart('Cappuccino Coffee', 300)">Add to cart +</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="order-section section-wrap" id="cart">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR LITTLE ORDER</p>
+        <h2>Shopping Cart</h2>
+        <p>Review your items, then enter your delivery details.</p>
+      </div>
+
+      <div class="order-layout">
+        <div class="panel cart-panel">
+          <h3>Your items</h3>
+          <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Your cart is empty. Add something delicious from our menu!</p>
+          </div>
+          <div class="total-row">
+            <span>Total</span>
+            <strong>Rs. <span id="cartTotal">0</span></strong>
+          </div>
+        </div>
+
+        <form class="panel customer-form" id="orderForm">
+          <h3>Delivery details</h3>
+          <label for="customerName">Full name</label>
+          <input id="customerName" name="name" type="text" placeholder="Enter your full name" required>
+
+          <label for="customerPhone">Phone number</label>
+          <input id="customerPhone" name="phone" type="tel" placeholder="03XX-XXXXXXX" pattern="[0-9+\-\s]{10,16}" required>
+
+          <label for="customerAddress">Delivery address</label>
+          <textarea id="customerAddress" name="address" rows="3" placeholder="House, street, area and city" required></textarea>
+
+          <label for="orderNotes">Order notes <span class="optional">(optional)</span></label>
+          <textarea id="orderNotes" name="notes" rows="2" placeholder="Any special instructions?"></textarea>
+
+          <button class="place-order" type="submit">Place order</button>
+          <p class="form-note">Demo website: your order details will be shown on screen. No payment is taken.</p>
+        </form>
+      </div>
+      <div id="orderConfirmation" class="confirmation" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home">☕ Choco Cafe</a>
+    <p>Made with care, served with a smile.</p>
+    <small>© 2026 Choco Cafe. All rights reserved.</small>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
